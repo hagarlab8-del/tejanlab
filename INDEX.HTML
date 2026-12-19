@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معمل تيجان لتركيبات الأسنان</title>
+<style>
+:root{--ink:#0F3A42;--ink2:#1D5560;--bg:#F2F6F6;--gold:#B58A3C;--line:#CFDCDD;--muted:#566E73;--err:#B3261E;--ok:#1E7A4F}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#16282C;font:16px/1.7 "Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+.top{background:var(--ink);color:#fff}
+.bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 24px;padding-top:12px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;padding-bottom:10px}
+.brand svg{width:34px;height:34px}
+.brand b{display:block;font-size:20px;line-height:1.2}
+.brand small{color:#A9C3C6;letter-spacing:.06em;font-size:13px}
+nav{display:flex;gap:4px}
+nav a{color:#CFE0E2;text-decoration:none;padding:10px 12px;border-bottom:3px solid transparent;font-weight:600}
+nav a:hover{color:#fff}
+nav a[aria-current]{color:#fff;border-color:var(--gold)}
+main{padding:28px 0 40px}
+h1{font-size:28px;line-height:1.3;margin:0 0 6px;color:var(--ink);font-weight:800}
+.sub{margin:0 0 22px;color:var(--muted);max-width:60ch}
+form,.done{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px}
+fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+.f>label,legend{display:block;font-weight:700;margin-bottom:6px;padding:0;color:var(--ink)}
+.hint{color:var(--muted);font-size:14px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin-bottom:22px}
+.f{margin:0 0 22px}
+.grid .f{margin:0}
+.full{grid-column:1/-1}
+input[type=text],input[type=tel],input[type=email],input[type=date],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #9FB4B7;border-radius:5px;background:#fff;color:inherit}
+input[dir=ltr]{text-align:right}
+textarea{min-height:96px;resize:vertical}
+:is(input,select,textarea,button,a):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bad :is(input,select,textarea){border-color:var(--err)}
+.err{display:block;color:var(--err);font-size:14px;margin-top:5px}
+.err:empty{display:none}
+
+/* اللون */
+.shades{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.sw{position:relative;cursor:pointer}
+.sw input{position:absolute;opacity:0;inset:0;margin:0}
+.sw span{display:block;text-align:center;padding:14px 0 8px;border:2px solid transparent;border-radius:30px 30px 18px 18px;font-weight:700;font-size:15px;color:#3b3223;direction:ltr}
+.sw input:checked+span{border-color:var(--ink);box-shadow:0 0 0 3px #fff inset,0 0 0 1px var(--ink)}
+.sw input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+
+/* شارت الأسنان */
+.chart{display:grid;grid-template-columns:1fr 1fr;direction:ltr;max-width:540px;margin:0 auto 6px}
+.q{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:8px 6px;border:0 solid var(--line)}
+.q::before{content:attr(data-l);grid-column:1/-1;font-size:12px;color:var(--muted);direction:rtl;text-align:center}
+.q:nth-child(odd){border-right-width:2px}
+.q:nth-child(-n+2){border-bottom-width:2px}
+.q button{aspect-ratio:3/4;min-width:0;padding:0;font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid #9FB4B7;cursor:pointer}
+.up button{border-radius:6px 6px 14px 14px}
+.lo button{border-radius:14px 14px 6px 6px}
+.q button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.picked{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.picked output{font-weight:700;color:var(--ink);direction:ltr}
+.link{background:none;border:0;color:var(--ink2);text-decoration:underline;font:inherit;cursor:pointer;padding:6px}
+@media(max-width:560px){
+ nav{width:100%}
+ nav a{flex:1;text-align:center;padding:10px 4px;font-size:14px}
+ .grid{grid-template-columns:1fr}
+ form,.done{padding:18px}
+ .chart{grid-template-columns:1fr}
+ .chart .q:nth-child(n){border-width:0 0 1px}
+ .btn{width:100%}
+}
+
+/* اختيارات المندوب */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;margin:0}
+.chip span{display:block;padding:10px 22px;border:1.5px solid #9FB4B7;border-radius:999px;font-weight:700;color:var(--ink);background:#fff}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+
+.btn{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:1.5px solid var(--ink);border-radius:5px;padding:12px 28px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{background:var(--ink2);border-color:var(--ink2)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--bg)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+
+.done h2{margin:0 0 6px;color:var(--ok);font-size:22px}
+.ref{font-weight:800;direction:ltr;display:inline-block;background:var(--bg);padding:0 10px;border-radius:4px;letter-spacing:.05em}
+.sum{white-space:pre-line;background:var(--bg);padding:14px 16px;border-radius:5px;margin:14px 0 18px}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);text-align:center}
+@media(prefers-reduced-motion:no-preference){.btn,nav a{transition:background-color .15s,color .15s}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="#order">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6c3-2 5 0 8 0s5-2 8 0c3 2 2 8 0 12-1 3-1 8-3 8s-2-5-5-5-3 5-5 5-2-5-3-8C6 14 5 8 8 6z" fill="none" stroke="#B58A3C" stroke-width="2" stroke-linejoin="round"/></svg>
+   <span><b>معمل تيجان</b><small>Tejan Lab</small></span>
+  </a>
+  <nav id="nav" aria-label="صفحات الموقع">
+   <a href="#order">طلب أوردر</a>
+   <a href="#courier">طلب مندوب</a>
+   <a href="#register">تسجيل طبيب جديد</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+
+<!-- ========== طلب أوردر ========== -->
+<section id="order" aria-labelledby="h-order">
+ <h1 id="h-order">أوردر جديد</h1>
+ <p class="sub">املا بيانات الحالة، وحدد اللون والأسنان من الشارت.</p>
+ <form id="orderForm" novalidate>
+  <div class="grid">
+   <div class="f"><label for="o-patient">اسم المريض</label><input id="o-patient" name="patient" type="text" autocomplete="off"><small class="err"></small></div>
+   <div class="f"><label for="o-branch">الفرع</label><select id="o-branch" name="branch"></select><small class="err"></small></div>
+   <div class="f"><label for="o-doctor">الدكتور</label><input id="o-doctor" name="doctor" type="text" list="docs" autocomplete="off"><small class="err"></small></div>
+   <div class="f"><label for="o-type">النوع</label><select id="o-type" name="type"></select><small class="err"></small></div>
+  </div>
+
+  <fieldset class="f" id="shadeBox">
+   <legend>اللون</legend>
+   <div class="shades" id="shades"></div>
+   <small class="err"></small>
+  </fieldset>
+
+  <fieldset class="f" id="teethBox">
+   <legend>أرقام الأسنان</legend>
+   <p class="hint">اضغط على السن لتحديده. الترقيم عالمي (FDI): الأسنان 18 إلى 11 على يمين المريض.</p>
+   <div class="chart" id="chart"></div>
+   <div class="picked"><span>المحدد: <output id="pickedTxt">لسه مفيش أسنان محددة</output></span><button type="button" class="link" id="clearTeeth">مسح التحديد</button></div>
+   <small class="err"></small>
+  </fieldset>
+
+  <div class="f"><label for="o-notes">ملاحظات الحالة</label><textarea id="o-notes" name="notes"></textarea></div>
+  <button class="btn" type="submit">إرسال الأوردر</button>
+ </form>
+ <div class="done" tabindex="-1" hidden>
+  <h2>تم تسجيل الأوردر</h2>
+  <p>رقم الطلب: <span class="ref"></span></p>
+  <div class="sum"></div>
+  <div class="actions"><a class="btn wa" target="_blank" rel="noopener" hidden>ابعت نسخة على واتساب</a><button type="button" class="btn alt again">أوردر جديد</button></div>
+ </div>
+</section>
+
+<!-- ========== طلب مندوب ========== -->
+<section id="courier" aria-labelledby="h-courier" hidden>
+ <h1 id="h-courier">طلب مندوب</h1>
+ <p class="sub">المندوب هييجي العيادة يستلم الاكسسوارات أو الكاست أو المقاس.</p>
+ <form id="courierForm" novalidate>
+  <fieldset class="f" id="itemsBox">
+   <legend>المندوب هيستلم إيه؟</legend>
+   <div class="chips">
+    <label class="chip"><input type="checkbox" name="items" value="اكسسوارات"><span>اكسسوارات</span></label>
+    <label class="chip"><input type="checkbox" name="items" value="كاست"><span>كاست</span></label>
+    <label class="chip"><input type="checkbox" name="items" value="مقاس"><span>مقاس</span></label>
+   </div>
+   <small class="err"></small>
+  </fieldset>
+  <div class="grid">
+   <div class="f"><label for="c-doctor">الدكتور</label><input id="c-doctor" name="doctor" type="text" list="docs" autocomplete="off"><small class="err"></small></div>
+   <div class="f"><label for="c-phone">رقم الموبايل</label><input id="c-phone" name="phone" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"><small class="err"></small></div>
+   <div class="f full"><label for="c-address">عنوان الاستلام</label><input id="c-address" name="address" type="text" autocomplete="street-address"><small class="err"></small></div>
+   <div class="f"><label for="c-date">اليوم المناسب</label><input id="c-date" name="date" type="date"><small class="err"></small></div>
+   <div class="f"><label for="c-time">الوقت</label>
+    <select id="c-time" name="time"><option value="">اختار الوقت</option><option>الصبح (9 – 12)</option><option>الضهر (12 – 4)</option><option>المسا (4 – 8)</option></select><small class="err"></small></div>
+  </div>
+  <div class="f"><label for="c-notes">ملاحظات</label><textarea id="c-notes" name="notes"></textarea></div>
+  <button class="btn" type="submit">اطلب المندوب</button>
+ </form>
+ <div class="done" tabindex="-1" hidden>
+  <h2>تم تسجيل طلب المندوب</h2>
+  <p>رقم الطلب: <span class="ref"></span></p>
+  <div class="sum"></div>
+  <div class="actions"><a class="btn wa" target="_blank" rel="noopener" hidden>ابعت نسخة على واتساب</a><button type="button" class="btn alt again">طلب مندوب جديد</button></div>
+ </div>
+</section>
+
+<!-- ========== تسجيل طبيب جديد ========== -->
+<section id="register" aria-labelledby="h-register" hidden>
+ <h1 id="h-register">تسجيل طبيب جديد</h1>
+ <p class="sub">أول مرة تتعامل مع المعمل؟ سجل بياناتك مرة واحدة، وبعدها ابعت أوردراتك بسهولة.</p>
+ <form id="registerForm" novalidate>
+  <div class="grid">
+   <div class="f full"><label for="r-name">الاسم بالكامل</label><input id="r-name" name="name" type="text" autocomplete="name"><small class="err"></small></div>
+   <div class="f"><label for="r-phone">رقم الموبايل</label><input id="r-phone" name="phone" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx"><small class="err"></small></div>
+   <div class="f"><label for="r-email">الإيميل (اختياري)</label><input id="r-email" name="email" type="email" dir="ltr" autocomplete="email"><small class="err"></small></div>
+   <div class="f"><label for="r-clinic">اسم العيادة أو المركز</label><input id="r-clinic" name="clinic" type="text" autocomplete="organization"><small class="err"></small></div>
+   <div class="f"><label for="r-area">المحافظة / المنطقة</label><input id="r-area" name="area" type="text"><small class="err"></small></div>
+   <div class="f full"><label for="r-address">عنوان العيادة بالتفصيل</label><input id="r-address" name="address" type="text" autocomplete="street-address"><small class="err"></small></div>
+  </div>
+  <button class="btn" type="submit">سجل بياناتي</button>
+ </form>
+ <div class="done" tabindex="-1" hidden>
+  <h2>تم التسجيل يا دكتور <span id="regWho"></span></h2>
+  <p>رقم التسجيل: <span class="ref"></span></p>
+  <div class="sum"></div>
+  <div class="actions"><a class="btn" href="#order">ابدأ أول أوردر</a><button type="button" class="btn alt again">تسجيل طبيب آخر</button></div>
+ </div>
+</section>
+
+</main>
+
+<datalist id="docs"></datalist>
+
+<footer><div class="wrap">ثقتكم مسؤوليتنا وابتسامتكم هدفنا</div></footer>
+
+<script>
+(() => {
+ /* ===== إعدادات المعمل: عدّل القيم دي براحتك ===== */
+ const LAB = { whatsapp: '' };   // رقم واتساب المعمل بصيغة دولية بدون + (مثال: 201001234567). لو فاضي زرار واتساب بيختفي
+ const BRANCHES = ['الفرع الرئيسي', 'الفرع الثاني', 'الفرع الثالث'];
+ const TYPES = ['تاج زيركون', 'تاج بورسلين على معدن', 'تاج إيماكس', 'جسر زيركون', 'جسر بورسلين', 'فينير', 'تركيبة على زرعة', 'نايت جارد', 'بار', 'حالة خاصة'];
+ const SHADES = { BL:'#F7F2E6', A1:'#EFE3C8', A2:'#E8D8B4', A3:'#E2CB9F', 'A3.5':'#D9BE8B', A4:'#CBAA73', B1:'#F0E6D0', B2:'#E9DBB9', B3:'#E0CCA0', B4:'#D6BE86', C1:'#E3D8BF', C2:'#D8CBAB', C3:'#CCBC98', C4:'#BDAA82', D2:'#E2D6BD', D3:'#D8C7A5', D4:'#CDB98F' };
+
+ const $ = (s, r = document) => r.querySelector(s);
+ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+ const nd = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+ const phoneOf = s => nd(s).replace(/[\s-]/g, '');
+ const PHONE = /^01[0125]\d{8}$/;
+
+ const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } },
+  add(k, v) { const a = this.get(k); a.push(v); try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} return a.length; }
+ };
+
+ /* ===== التنقل بين الصفحات ===== */
+ const PAGES = ['order', 'courier', 'register'];
+ function route() {
+  const h = location.hash.slice(1), id = PAGES.includes(h) ? h : 'order';
+  PAGES.forEach(p => $('#' + p).hidden = p !== id);
+  $$('#nav a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + id));
+  scrollTo(0, 0);
+ }
+ addEventListener('hashchange', route);
+
+ /* ===== تعبئة القوائم ===== */
+ function fill(sel, list, ph) {
+  sel.innerHTML = '';
+  [ph, ...list].forEach((t, i) => { const o = document.createElement('option'); o.value = i ? t : ''; o.textContent = t; sel.append(o); });
+ }
+ fill($('#o-branch'), BRANCHES, 'اختار الفرع');
+ fill($('#o-type'), TYPES, 'اختار نوع التركيبة');
+ $('#shades').innerHTML = Object.entries(SHADES).map(([k, c]) =>
+  `<label class="sw"><input type="radio" name="shade" value="${k}"><span style="background:${c}">${k}</span></label>`).join('');
+ function refreshDocs() {
+  const dl = $('#docs'); dl.innerHTML = '';
+  [...new Set(store.get('doctors').map(d => d.name))].forEach(n => { const o = document.createElement('option'); o.value = n; dl.append(o); });
+ }
+ refreshDocs();
+ const tz = new Date(); tz.setMinutes(tz.getMinutes() - tz.getTimezoneOffset());
+ const today = tz.toISOString().slice(0, 10);
+ $('#c-date').min = today;
+
+ /* ===== شارت الأسنان ===== */
+ const Q = [
+  ['علوي يمين', 'up', [18,17,16,15,14,13,12,11]], ['علوي شمال', 'up', [21,22,23,24,25,26,27,28]],
+  ['سفلي يمين', 'lo', [48,47,46,45,44,43,42,41]], ['سفلي شمال', 'lo', [31,32,33,34,35,36,37,38]]
+ ];
+ const picked = new Set();
+ const showPicked = () => {
+  const a = [...picked].sort((x, y) => x - y);
+  $('#pickedTxt').textContent = a.length ? a.join(' - ') : 'لسه مفيش أسنان محددة';
+ };
+ Q.forEach(([label, pos, teeth]) => {
+  const d = document.createElement('div');
+  d.className = 'q ' + pos; d.dataset.l = label;
+  teeth.forEach(n => {
+   const b = document.createElement('button');
+   b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'سن ' + n);
+   b.onclick = () => { picked.has(n) ? picked.delete(n) : picked.add(n); b.setAttribute('aria-pressed', picked.has(n)); showPicked(); };
+   d.append(b);
+  });
+  $('#chart').append(d);
+ });
+ function clearTeeth() { picked.clear(); $$('#chart button').forEach(b => b.setAttribute('aria-pressed', 'false')); showPicked(); }
+ $('#clearTeeth').onclick = clearTeeth;
+
+ /* ===== أدوات عامة للفورم ===== */
+ function check(rules) {
+  let first = null;
+  rules.forEach(([el, ok, msg]) => {
+   const box = el.closest('.f'), bad = !ok();
+   box.classList.toggle('bad', bad);
+   $('.err', box).textContent = bad ? msg : '';
+   if (bad && !first) first = el;
+  });
+  if (first) {
+   const t = first.matches('input,select,textarea') ? first : $('input,button', first);
+   first.closest('.f').scrollIntoView({ block: 'center' });
+   t && t.focus({ preventScroll: true });
+  }
+  return !first;
+ }
+ function finish(f, kind, prefix, data, lines) {
+  const n = store.add(kind, { ...data, at: new Date().toISOString() });
+  const ref = prefix + '-' + String(n).padStart(4, '0');
+  const done = $('.done', f.parentElement);
+  $('.ref', done).textContent = ref;
+  $('.sum', done).textContent = lines.join('\n');
+  const wa = $('.wa', done);
+  if (LAB.whatsapp) { wa.href = 'https://wa.me/' + LAB.whatsapp + '?text=' + encodeURIComponent('معمل تيجان - ' + ref + '\n' + lines.join('\n')); wa.hidden = false; }
+  f.hidden = true; done.hidden = false;
+  scrollTo(0, 0); done.focus();
+ }
+ $$('form').forEach(f => f.addEventListener('reset', () => {
+  $$('.bad', f).forEach(x => x.classList.remove('bad'));
+  $$('.err', f).forEach(x => x.textContent = '');
+ }));
+ $('#orderForm').addEventListener('reset', clearTeeth);
+ $$('.again').forEach(b => b.onclick = () => {
+  const s = b.closest('section'), f = $('form', s);
+  f.reset(); f.hidden = false; $('.done', s).hidden = true; scrollTo(0, 0);
+ });
+
+ /* ===== أوردر ===== */
+ $('#orderForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, g = n => f.elements[n].value.trim();
+  const ok = check([
+   [f.patient, () => g('patient').length >= 3, 'اكتب اسم المريض (3 حروف على الأقل)'],
+   [f.branch, () => g('branch'), 'اختار الفرع'],
+   [f.doctor, () => g('doctor').length >= 3, 'اكتب اسم الدكتور'],
+   [f.type, () => g('type'), 'اختار نوع التركيبة'],
+   [$('#shadeBox'), () => f.elements.shade.value, 'اختار اللون'],
+   [$('#teethBox'), () => picked.size, 'حدد سن واحد على الأقل من الشارت']
+  ]);
+  if (!ok) return;
+  const teeth = [...picked].sort((a, b) => a - b).join(' - ');
+  const lines = ['المريض: ' + g('patient'), 'الفرع: ' + g('branch'), 'الدكتور: ' + g('doctor'), 'النوع: ' + g('type'), 'اللون: ' + f.elements.shade.value, 'أرقام الأسنان: ' + teeth];
+  if (g('notes')) lines.push('ملاحظات: ' + g('notes'));
+  finish(f, 'orders', 'ORD', { patient: g('patient'), branch: g('branch'), doctor: g('doctor'), type: g('type'), shade: f.elements.shade.value, teeth: [...picked], notes: g('notes') }, lines);
+ });
+
+ /* ===== مندوب ===== */
+ $('#courierForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, g = n => f.elements[n].value.trim();
+  const items = $$('input[name=items]:checked', f).map(i => i.value);
+  const ok = check([
+   [$('#itemsBox'), () => items.length, 'اختار حاجة واحدة على الأقل'],
+   [f.doctor, () => g('doctor').length >= 3, 'اكتب اسم الدكتور'],
+   [f.phone, () => PHONE.test(phoneOf(g('phone'))), 'اكتب رقم موبايل صحيح، مثال: 01012345678'],
+   [f.address, () => g('address').length >= 5, 'اكتب عنوان الاستلام'],
+   [f.date, () => g('date') && g('date') >= today, 'اختار يوم النهارده أو بعده'],
+   [f.time, () => g('time'), 'اختار الوقت المناسب']
+  ]);
+  if (!ok) return;
+  const phone = phoneOf(g('phone'));
+  const lines = ['المطلوب استلامه: ' + items.join('، '), 'الدكتور: ' + g('doctor'), 'الموبايل: ' + phone, 'العنوان: ' + g('address'), 'الموعد: ' + g('date') + ' - ' + g('time')];
+  if (g('notes')) lines.push('ملاحظات: ' + g('notes'));
+  finish(f, 'courier', 'PCK', { items, doctor: g('doctor'), phone, address: g('address'), date: g('date'), time: g('time'), notes: g('notes') }, lines);
+ });
+
+ /* ===== تسجيل طبيب ===== */
+ $('#registerForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, g = n => f.elements[n].value.trim();
+  const ph = () => phoneOf(g('phone'));
+  const dup = () => store.get('doctors').some(d => d.phone === ph());
+  const msgPhone = () => !PHONE.test(ph()) ? 'اكتب رقم موبايل صحيح، مثال: 01012345678' : 'الرقم ده مسجل عندنا قبل كده، تقدر تبعت أوردر على طول';
+  const rules = [
+   [f.name, () => /\S+\s+\S+/.test(g('name')), 'اكتب الاسم بالكامل (اسمين على الأقل)'],
+   [f.phone, () => PHONE.test(ph()) && !dup(), ''],
+   [f.email, () => !g('email') || /^\S+@\S+\.\S+$/.test(g('email')), 'الإيميل مش مكتوب صح'],
+   [f.clinic, () => g('clinic').length >= 2, 'اكتب اسم العيادة أو المركز'],
+   [f.area, () => g('area').length >= 2, 'اكتب المحافظة أو المنطقة'],
+   [f.address, () => g('address').length >= 5, 'اكتب عنوان العيادة بالتفصيل']
+  ];
+  rules[1][2] = msgPhone();
+  if (!check(rules.map(r => r[0] === f.phone ? [r[0], r[1], msgPhone()] : r))) return;
+  const lines = ['الاسم: ' + g('name'), 'الموبايل: ' + ph(), 'العيادة: ' + g('clinic'), 'المنطقة: ' + g('area'), 'العنوان: ' + g('address')];
+  if (g('email')) lines.push('الإيميل: ' + g('email'));
+  $('#regWho').textContent = g('name');
+  finish(f, 'doctors', 'DR', { name: g('name'), phone: ph(), email: g('email'), clinic: g('clinic'), area: g('area'), address: g('address') }, lines);
+  refreshDocs();
+ });
+
+ route();
+})();
+</script>
+</body>
+</html>
