@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f8fb" />
+    <title>تيجان | بوابة معمل الأسنان</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2314aa98' d='M12 5C5 5 3 12 5 20c2 9 5 15 9 15 3 0 3-9 6-9s3 9 6 9c4 0 7-6 9-15 2-8 0-15-7-15-4 0-6 2-8 2s-4-2-8-2z'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" data-page="dashboard" aria-label="تيجان - الرئيسية">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M12.1 8.5c-3.4 0-5.8 2.7-5.8 6.7 0 6 3.8 16.2 7.3 16.2 2.2 0 2.3-7.3 6.4-7.3s4.2 7.3 6.4 7.3c3.5 0 7.3-10.2 7.3-16.2 0-4-2.4-6.7-5.8-6.7-2.1 0-4.9 1.8-7.9 1.8s-5.8-1.8-7.9-1.8Z" /></svg>
+          </span>
+          <span class="brand-copy"><strong>تيجان</strong><small>بوابة معمل الأسنان</small></span>
+        </a>
+
+        <div class="nav-caption">القائمة الرئيسية</div>
+        <nav class="main-nav" aria-label="القائمة الرئيسية">
+          <button class="nav-link active" data-page="dashboard">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+            <span>الرئيسية</span>
+          </button>
+          <button class="nav-link" data-page="order">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+            <span>طلب أوردر جديد</span>
+            <span class="nav-plus">+</span>
+          </button>
+          <button class="nav-link" data-page="pickup">
+            <svg viewBox="0 0 24 24"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="2"/><circle cx="17.5" cy="19" r="2"/></svg>
+            <span>طلب مندوب</span>
+          </button>
+          <button class="nav-link" data-page="register">
+            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+            <span>تسجيل طبيب جديد</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="support-card">
+            <span class="support-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+            </span>
+            <strong>محتاج مساعدة؟</strong>
+            <span>فريقنا معاك في أي وقت</span>
+            <span class="support-contact">خدمة العملاء جاهزة لمساعدتك</span>
+          </div>
+          <button class="profile-button" type="button" aria-label="حساب الطبيب">
+            <span class="avatar">د</span>
+            <span class="profile-copy"><strong id="profile-name">د. أحمد محمد</strong><small>طبيب أسنان</small></span>
+            <span class="profile-dots">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="فتح القائمة">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="breadcrumb"><span>بوابة معمل الأسنان</span><span class="crumb-separator">/</span><strong id="page-title">الرئيسية</strong></div>
+          <div class="topbar-actions">
+            <span class="today-date" id="today-date"></span>
+            <button class="icon-button notification-button" aria-label="الإشعارات">
+              <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+              <i></i>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="page-section active" id="page-dashboard">
+            <div class="welcome-row">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-dot"></span> بوابتك لإدارة الحالات بسهولة</div>
+                <h1>أهلاً بيك يا دكتور <span class="wave">✦</span></h1>
+                <p>كل طلباتك ومتابعة حالاتك في مكان واحد.</p>
+              </div>
+              <button class="button button-primary" data-page="order">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                أوردر جديد
+              </button>
+            </div>
+
+            <div class="hero-banner">
+              <div class="hero-content">
+                <span class="hero-kicker">معاك في كل ابتسامة</span>
+                <h2>حالة جديدة؟<br />ابدأ أوردر المعمل دلوقتي</h2>
+                <p>خطوات بسيطة، ومتابعة واضحة من أول الطلب لحد التسليم.</p>
+                <button class="button button-light" data-page="order">ابدأ طلب جديد <span>←</span></button>
+              </div>
+              <div class="hero-art" aria-hidden="true">
+                <div class="hero-circle circle-one"></div><div class="hero-circle circle-two"></div>
+                <div class="tooth-illustration"><svg viewBox="0 0 110 130"><path d="M33 8C17 8 7 20 7 38c0 26 15 75 29 75 10 0 9-35 19-35s9 35 19 35c14 0 29-49 29-75 0-18-10-30-26-30-10 0-15 7-22 7S43 8 33 8Z"/></svg><span class="sparkle sparkle-a">✦</span><span class="sparkle sparkle-b">✧</span></div>
+              </div>
+              <div class="hero-orb"></div>
+            </div>
+
+            <div class="section-heading">
+              <div><h2>نظرة عامة</h2><p>ملخص سريع لطلباتك</p></div>
+              <button class="text-button" data-page="order">عرض كل الطلبات <span>←</span></button>
+            </div>
+            <div class="stats-grid">
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon mint"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span class="stat-trend">الإجمالي</span></div>
+                <strong class="stat-number" id="stat-orders">٠</strong><span class="stat-label">إجمالي الأوردرات</span>
+                <div class="stat-foot"><span class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>طلب مسجل</span></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon lavender"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="stat-trend">قيد التنفيذ</span></div>
+                <strong class="stat-number" id="stat-progress">٠</strong><span class="stat-label">حالات قيد المراجعة</span>
+                <div class="stat-foot"><span class="progress-track"><i></i></span><span>نعمل عليها الآن</span></div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon peach"><svg viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span><span class="stat-trend">متابعة</span></div>
+                <strong class="stat-number" id="stat-pickups">٠</strong><span class="stat-label">طلبات مندوب</span>
+                <div class="stat-foot"><span class="pickup-dots">● ● ●</span><span>استلام من العيادة</span></div>
+              </article>
+            </div>
+
+            <div class="section-heading recent-heading">
+              <div><h2>آخر الطلبات</h2><p>تابع حالة أوردراتك الأخيرة</p></div>
+              <button class="filter-button" type="button">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+                كل الطلبات
+              </button>
+            </div>
+            <div class="table-card">
+              <div class="table-scroll">
+                <table>
+                  <thead><tr><th>رقم الأوردر</th><th>اسم المريض</th><th>نوع الحالة</th><th>تاريخ الطلب</th><th>الحالة</th><th></th></tr></thead>
+                  <tbody id="orders-table">
+                    <tr class="empty-row"><td colspan="6"><span class="empty-icon">✦</span><strong>لسه مفيش أوردرات</strong><span>ابدأ أول أوردر ليك وهيظهر هنا للمتابعة.</span><button class="text-button" data-page="order">إنشاء أوردر جديد <span>←</span></button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-footer"><span id="orders-count">عرض ٠ طلبات</span><button class="pagination-button" disabled aria-label="الصفحة التالية">←</button></div>
+            </div>
+          </section>
+
+          <section class="page-section form-page" id="page-register">
+            <div class="form-intro">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> انضم لمجتمعنا الطبي</div>
+              <h1>تسجيل طبيب جديد</h1>
+              <p>سجّل بياناتك مرة واحدة وابدأ في إرسال حالاتك للمعمل.</p>
+            </div>
+            <div class="form-layout">
+              <form class="form-card" id="register-form">
+                <div class="form-card-heading"><span class="form-heading-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg></span><div><h2>بيانات الطبيب</h2><p>أدخل بياناتك الأساسية للتسجيل</p></div></div>
+                <div class="form-grid">
+                  <label class="field"><span>اسم الطبيب بالكامل <b>*</b></span><input name="doctorName" placeholder="مثال: د. أحمد محمد" required /></label>
+                  <label class="field"><span>اسم العيادة <b>*</b></span><input name="clinic" placeholder="اسم العيادة أو المركز" required /></label>
+                  <label class="field"><span>رقم الهاتف <b>*</b></span><input name="phone" type="tel" dir="ltr" placeholder="01XXXXXXXXX" required pattern="\+?[0-9]{8,15}" /></label>
+                  <label class="field"><span>البريد الإلكتروني</span><input name="email" type="email" dir="ltr" placeholder="name@example.com" /></label>
+                  <label class="field field-full"><span>الفرع الأقرب ليك <b>*</b></span><select name="branch" required><option value="" disabled selected>اختر الفرع</option><option>الفرع الرئيسي</option><option>فرع شرق القاهرة</option><option>فرع غرب القاهرة</option></select></label>
+                </div>
+                <label class="check-field"><input type="checkbox" required /><span>أوافق على <a href="#terms">الشروط والأحكام</a> وسياسة الخصوصية.</span></label>
+                <div class="form-actions"><span class="required-note"><b>*</b> حقول مطلوبة</span><button class="button button-primary" type="submit">إنشاء حساب الطبيب <span>←</span></button></div>
+              </form>
+              <aside class="form-aside">
+                <div class="aside-illustration"><span class="aside-glow"></span><svg viewBox="0 0 100 120"><path d="M30 7C15 7 6 18 6 35c0 24 14 69 27 69 9 0 8-32 17-32s8 32 17 32c13 0 27-45 27-69C94 18 85 7 70 7c-9 0-14 7-20 7S39 7 30 7Z"/></svg><span class="aside-star">✦</span></div>
+                <h3>شراكة أسهل،<br />وابتسامات أكتر</h3>
+                <p>من حسابك هتقدر تبعت الحالات، تطلب مندوب، وتتابع كل خطوة.</p>
+                <div class="aside-perks"><span><i>✓</i> متابعة واضحة لكل حالة</span><span><i>✓</i> طلب مندوب بضغطة واحدة</span><span><i>✓</i> فريق دعم جاهز لمساعدتك</span></div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="page-section form-page" id="page-order">
+            <div class="form-intro">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> طلب جديد للمعمل</div>
+              <h1>أوردر حالة جديدة</h1>
+              <p>اكتب تفاصيل الحالة، وفريق المعمل هيتابعها معاك خطوة بخطوة.</p>
+            </div>
+            <form class="form-card" id="order-form">
+              <div class="form-card-heading"><span class="form-heading-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span><div><h2>تفاصيل الحالة</h2><p>يرجى التأكد من صحة بيانات الحالة قبل الإرسال</p></div><span class="form-step">١ / ١</span></div>
+              <div class="form-grid">
+                <label class="field"><span>اسم المريض <b>*</b></span><input name="patient" placeholder="اكتب اسم المريض" required /></label>
+                <label class="field"><span>الفرع <b>*</b></span><select name="branch" required><option value="" disabled selected>اختر الفرع</option><option>الفرع الرئيسي</option><option>فرع شرق القاهرة</option><option>فرع غرب القاهرة</option></select></label>
+                <label class="field"><span>الدكتور <b>*</b></span><input name="doctor" id="order-doctor" placeholder="اسم الطبيب" required /></label>
+                <label class="field"><span>نوع الحالة <b>*</b></span><select name="caseType" required><option value="" disabled selected>اختر نوع الحالة</option><option>زيركون</option><option>إيماكس</option><option>بورسلين</option><option>طقم أسنان</option><option>تقويم</option><option>أخرى</option></select></label>
+                <label class="field"><span>اللون <b>*</b></span><div class="input-with-icon"><input name="shade" placeholder="مثال: A2" required /><span class="shade-swatch"></span></div><small>اكتب درجة اللون حسب دليل الألوان</small></label>
+                <label class="field"><span>أرقام الأسنان <b>*</b></span><input name="teeth" placeholder="مثال: 11، 12، 21" required /><small>اكتب أرقام الأسنان مفصولة بفاصلة</small></label>
+                <label class="field field-full"><span>ملاحظات الحالة</span><textarea name="notes" rows="4" placeholder="أي تفاصيل أو تعليمات إضافية للمعمل..."></textarea></label>
+              </div>
+              <div class="form-actions"><span class="required-note"><b>*</b> حقول مطلوبة</span><button class="button button-primary" type="submit">إرسال الأوردر <span>←</span></button></div>
+            </form>
+          </section>
+
+          <section class="page-section form-page" id="page-pickup">
+            <div class="form-intro">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> إحنا نجيلك لحد العيادة</div>
+              <h1>طلب مندوب</h1>
+              <p>حدد اللي محتاج تستلمه أو تبعته، وفريقنا هيتواصل معاك لتأكيد الموعد.</p>
+            </div>
+            <form class="form-card" id="pickup-form">
+              <div class="form-card-heading"><span class="form-heading-icon"><svg viewBox="0 0 24 24"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="2"/><circle cx="17.5" cy="19" r="2"/></svg></span><div><h2>تفاصيل طلب المندوب</h2><p>اختار نوع الطلب وحدد بيانات الاستلام</p></div></div>
+              <span class="field-label">محتاج المندوب في إيه؟ <b>*</b></span>
+              <div class="pickup-options">
+                <label class="pickup-option"><input type="radio" name="pickupType" value="إكسسوارات" required /><span class="pickup-option-icon peach"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.3 7.5 7.7 4.4 7.7-4.4M12 21v-9.1"/></svg></span><strong>إكسسوارات</strong><small>مستلزمات وأدوات</small></label>
+                <label class="pickup-option"><input type="radio" name="pickupType" value="كاست" /><span class="pickup-option-icon lavender"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></span><strong>كاست</strong><small>استلام أو تسليم كاست</small></label>
+                <label class="pickup-option"><input type="radio" name="pickupType" value="مقاس" /><span class="pickup-option-icon mint"><svg viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21H3z"/><path d="m14 6 4 4M7 13l2 2M10 10l2 2M4 16l2 2"/></svg></span><strong>مقاس</strong><small>استلام أو تسليم مقاس</small></label>
+              </div>
+              <div class="form-grid pickup-fields">
+                <label class="field"><span>الفرع <b>*</b></span><select name="branch" required><option value="" disabled selected>اختر الفرع</option><option>الفرع الرئيسي</option><option>فرع شرق القاهرة</option><option>فرع غرب القاهرة</option></select></label>
+                <label class="field"><span>اسم العيادة / الطبيب <b>*</b></span><input name="clinic" placeholder="اسم العيادة أو الطبيب" required /></label>
+                <label class="field"><span>رقم التواصل <b>*</b></span><input name="phone" type="tel" dir="ltr" placeholder="01XXXXXXXXX" required pattern="\+?[0-9]{8,15}" /></label>
+                <label class="field"><span>الموعد المناسب <b>*</b></span><select name="time" required><option value="" disabled selected>اختر موعدًا مناسبًا</option><option>الفترة الصباحية (٩ ص - ١٢ ظ)</option><option>فترة الظهيرة (١٢ ظ - ٣ م)</option><option>الفترة المسائية (٣ م - ٦ م)</option></select></label>
+                <label class="field field-full"><span>العنوان بالتفصيل <b>*</b></span><input name="address" placeholder="المنطقة، الشارع، رقم العقار، علامة مميزة" required /></label>
+                <label class="field field-full"><span>ملاحظات للمندوب</span><textarea name="notes" rows="3" placeholder="أي تفاصيل تساعد المندوب في الوصول أو الاستلام..."></textarea></label>
+              </div>
+              <div class="form-actions"><span class="required-note"><b>*</b> حقول مطلوبة</span><button class="button button-primary" type="submit">تأكيد طلب المندوب <span>←</span></button></div>
+            </form>
+          </section>
+        </div>
+        <footer class="page-footer"><span>© <span id="footer-year"></span> تيجان — بوابة معمل الأسنان</span><span>صُممت لتسهّل شغلك <b>♥</b></span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-check">✓</span><span id="toast-message"></span><button id="toast-close" aria-label="إغلاق">×</button></div>
+    <script src="app.js"></script>
+  </body>
+</html>
